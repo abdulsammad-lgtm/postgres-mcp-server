@@ -1,0 +1,76 @@
+[project]
+name = "postgres-mcp-server"
+version = "1.0.0"
+description = "Production-ready PostgreSQL MCP Server for AI assistants"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "PostgreSQL MCP Server" },
+]
+
+dependencies = [
+    "fastmcp>=0.5.0",
+    "asyncpg>=0.30.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.1.0",
+    "structlog>=25.1.0",
+    "sqlparse>=0.5.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-mock>=3.14.0",
+    "ruff>=0.9.0",
+    "black>=25.1.0",
+    "mypy>=1.15.0",
+    "pre-commit>=4.1.0",
+]
+
+[project.scripts]
+postgres-mcp-server = "src.server:main"
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+disallow_untyped_defs = true
+disallow_any_unimported = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if __name__ == .__main__.:",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
